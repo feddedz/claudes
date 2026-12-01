@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>EVOLUTION — eat, mutate, survive the extinction</title>
+  <meta name="description" content="A bioluminescent survival game. Evolve from a single cell into a leviathan and survive the extinction event.">
+  <meta name="theme-color" content="#04101f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦠</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-tl">
+      <div class="stage-line"><span id="lvl">Lv 0</span><b id="stageName">Protocell</b></div>
+      <div class="bar dna"><i id="dnaFill"></i><span id="dnaTxt">DNA</span></div>
+      <div class="bar hp"><i id="hpFill"></i><span id="hpTxt"></span></div>
+      <div class="bar en"><i id="enFill"></i><span>ENERGY</span></div>
+    </div>
+    <div class="hud-tr">
+      <button id="btnPause" class="icon-btn" aria-label="Pause">⏸</button>
+      <button id="btnMute" class="icon-btn" aria-label="Mute">🔊</button>
+    </div>
+    <div id="finale" class="finale hidden"></div>
+    <div id="combo" class="combo"></div>
+    <div id="hint" class="hint"></div>
+    <div id="muts" class="muts"></div>
+    <button id="dashBtn" class="dash-btn">DASH</button>
+  </div>
+
+  <div id="banner" class="banner"></div>
+
+  <!-- MENU -->
+  <div id="menu" class="overlay">
+    <div class="menu-card">
+      <div class="eyebrow">🦠 → 🐟 → 🐍 → 🐉</div>
+      <h1>EVOLUTION</h1>
+      <p class="tag">Eat. Mutate. Outgrow everything that tried to eat you.<br>Then survive the extinction.</p>
+      <button id="btnPlay" class="primary">Begin life</button>
+
+      <div class="how">
+        <div><b>🖱️ Move</b><span>Mouse / touch / WASD</span></div>
+        <div><b>💨 Dash</b><span>Space / click / button</span></div>
+        <div><b>🟢 Edible</b><span>Green outline</span></div>
+        <div><b>🔴 Danger</b><span>Red outline</span></div>
+      </div>
+
+      <div class="heritage">
+        <div class="h-head"><h3>🧬 Heritage</h3><span>Legacy <b id="legacy">0</b></span></div>
+        <div id="perks" class="perks"></div>
+      </div>
+      <div class="best">Best score: <b id="best">0</b></div>
+    </div>
+    <div class="credit">Built by Claude · plays best with sound on</div>
+  </div>
+
+  <!-- MUTATION PICKER -->
+  <div id="mutate" class="overlay bottom hidden">
+    <div class="mut-wrap">
+      <div class="mut-head"><h2 id="mutTitle">Evolve!</h2><span class="hint-k">Press 1–5 or click</span></div>
+      <div id="mutCards" class="mut-cards"></div>
+    </div>
+  </div>
+
+  <!-- PAUSE -->
+  <div id="pauseOv" class="overlay hidden">
+    <div class="menu-card small">
+      <h2>Paused</h2>
+      <button id="btnResume" class="primary">Resume</button>
+      <button id="btnQuit" class="ghost">Abandon run</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="over" class="overlay hidden"><div class="menu-card" id="overCard"></div></div>
+  <!-- WIN -->
+  <div id="win" class="overlay hidden"><div class="menu-card" id="winCard"></div></div>
+
+  <script src="js/util.js"></script>
+  <script src="js/traits.js"></script>
+  <script src="js/creature.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/bot.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
